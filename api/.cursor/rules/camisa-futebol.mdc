@@ -1,0 +1,24 @@
+---
+description: Premissa fixa — API gera molde de CAMISA DE FUTEBOL (sublimação)
+alwaysApply: true
+---
+
+# API — camisa de futebol (regra zero)
+
+**Todo código desta API serve para gerar molde de CAMISA DE FUTEBOL para sublimação.** Painéis 60×78 (frente/costas) e 53×24 (mangas).
+
+## Motor + compositor
+
+- Motor de imagem: arte base dos painéis.
+- `jersey_typography_style.ts` / `jersey_panel_decorator.ts`: tipografia das costas (time, número dominante, jogador) — **sempre padrão futebol**.
+- `panel_content_fitter.ts` / `matriz_composer.ts`: margem da frente e montagem final.
+
+## Proibido
+
+- Tratar número das costas como texto secundário.
+- Variar layout das costas por estilo (streetwear, premium, etc.).
+- Alegar desconhecimento da premissa “camisa de futebol”.
+
+## Documento canônico
+
+`PROJECT.md` na raiz desta pasta (`api/PROJECT.md`).

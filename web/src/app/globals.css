@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Fundo canônico da aplicação = cor secundária da paleta de exemplo do planejamento (PDF):
+ * "secundaria": "#1A1A1A" — uso em html/body para evitar “flash” branco e manter contraste dos campos.
+ */
+:root {
+  --app-canvas: #1a1a1a;
+  --app-canvas-deep: #141414;
+  --app-canvas-elevated: #242424;
+}
+
+/* Tema comercial: tons derivados do canvas (#1A1A1A) + acentos âmbar. */
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --color-surface-950: #141414;
+  --color-surface-900: #1a1a1a;
+  --color-surface-850: #232323;
+  --color-surface-800: #2c2c2c;
+  --color-surface-700: #383838;
+  --color-surface-600: #454545;
+
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+  --color-accent-600: #ea580c;
+  --color-accent-300: #fdba74;
+
+  --color-border-subtle: rgba(251, 146, 60, 0.12);
+  --color-border-strong: rgba(251, 146, 60, 0.28);
+}
+
+@keyframes panel-fill {
+  from {
+    opacity: 0.15;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+  background-color: var(--app-canvas);
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--app-canvas);
+  color: #f4f4f5;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-accent-500) 45%, transparent);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-accent-500) 70%, transparent);
+}
+
+/**
+ * Next.js 16 Dev Tools: mesmo com `devIndicators: false`, o contador "Issue(s)"
+ * no canto inferior pode reaparecer após erros de runtime no cliente.
+ * Não faz parte da UI do produto — ocultamos aqui (produção não injeta isso).
+ */
+[data-issues] {
+  display: none !important;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #fdba74 0%, #fb923c 45%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(249, 115, 22, 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgba(251, 191, 36, 0.12), transparent),
+    radial-gradient(ellipse 50% 30% at 0% 20%, rgba(59, 130, 246, 0.08), transparent),
+    linear-gradient(180deg, #141414 0%, var(--app-canvas) 55%, #232323 100%);
+}
+
+.card-surface {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1f1f1f 55%, var(--app-canvas) 100%);
+  border: 1px solid var(--color-border-subtle);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.input-dark {
+  width: 100%;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: color-mix(in srgb, var(--app-canvas-deep) 92%, transparent);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: #f4f4f5;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.input-dark::placeholder {
+  color: rgba(161, 161, 170, 0.9);
+}
+
+.input-dark:focus {
+  border-color: rgba(249, 115, 22, 0.45);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+  padding: 0.625rem 1.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    transform 0.1s;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #e4e4e7;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
